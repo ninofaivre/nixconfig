@@ -1,3 +1,0 @@
-{
-  triad = import ./triad.nix;
-}
