@@ -9,7 +9,7 @@
       };
       newSuffix = mkOption {
         type = types.str;
-        default = "testoa";
+        default = "";
       };
       new = mkOption {
         type = types.str;
@@ -61,6 +61,9 @@
         ${lib.getExe' pkgs.util-linux "rename"} ${config.portalName.old} ${config.portalName.new} \
           $out/share/systemd/user/*.service \
           $out/share/xdg-desktop-portal/portals/*.portal \
+          $out/share/dbus-1/services/*.service
+
+        sed -ri 's/(SystemdService=xdg-desktop-portal-)${lib.escapeRegex config.portalName.old}/\1${lib.escapeRegex config.portalName.new}/g' \
           $out/share/dbus-1/services/*.service
       '';
     };
