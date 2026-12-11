@@ -1,4 +1,4 @@
-{...}: {
+{
   wrapperModules.xdg-desktop-portal-termfilechooser = { config, lib, pkgs, ... }: {
     imports = [ (import ./_base.nix) ];
     options = with lib; {

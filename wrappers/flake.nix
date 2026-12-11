@@ -5,9 +5,5 @@
     nixpkgs-lib.url = "github:nix-community/nixpkgs.lib";
   };
   outputs = { self, import-tree, nixpkgs-lib }:
-    (nixpkgs-lib.lib.evalModules { modules = [ (import-tree ./modules (_: true)) ]; }).config;
-    # wrapperModules = {
-    #   triad = import ./triad.nix;
-    #   xdg-desktop-portals = import ./xdg-desktop-portals;
-    # };
+    (nixpkgs-lib.lib.evalModules { modules = [ (import-tree ./modules) ]; }).config;
 }

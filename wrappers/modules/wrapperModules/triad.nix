@@ -7,7 +7,7 @@
 # TODO janet mid priority, will do it at some point when I want to use it
 # note that everything should still be doable without having to edit this module, those TODOs are just
 # nicer way to do things without having to dive too deep to generators.toKdl or to create derivations
-{...}: {
+{
   wrapperModules.triad = ({wlib, lib, pkgs, config, ...}@args: let
     kdlConfigExample = ''
       bindings {
@@ -507,7 +507,7 @@
       appendFlag = [{
         data = ''$([[ ( $# -eq 1 && "$1" == "validate-config" ) || $# -eq 0 ]] && echo "--config=${config.constructFiles.config.path}")'';
         esc-fn = s: ''"${s}"'';
-      } { esc-fn = s: s; data = ">&2"; }];
+      }];
     };
   });
 }
