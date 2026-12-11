@@ -1,0 +1,11 @@
+{
+  profiles.workstations = { flakePkgs, ... }: {
+    users.users.nino.packages = (with flakePkgs; [
+      neovide
+    ]) ++ (with pkgs; [
+      signal-desktop
+      codex # TODO open code nix-wrapper-modules
+      # TODO firefox nix-wrapper-modules
+    ]);
+  };
+}
