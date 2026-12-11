@@ -1,6 +1,6 @@
-{ flakeWrapperModules, ... }: {
+{ flake, ... }: {
   profiles.workstations = { ... }: {
-    imports = map (wrapper: wrapper.install) (with flakeWrapperModules; [
+    imports = map (wrapper: wrapper.install) (with flake.wrappers; [
       triad
     ]);
     wrappers = {

@@ -1,4 +1,4 @@
-{ lib, config, flakePkgs, ... }: {
+{ lib, config, flake, inputs, ... }: {
   options = with lib; {
     hosts = mkOption {
       type = with types; lazyAttrsOf deferredModule;
@@ -7,7 +7,7 @@
       type = with types; lazyAttrsOf deferredModule;
     };
     nixosConfigurations = mkOption {
-      type = lazyAttrsOf raw;
+      type = with types; lazyAttrsOf raw;
       readOnly = true;
     };
   };
@@ -21,10 +21,10 @@
         hostModule
         ({ pkgs, ... }: {
           _module.args = {
-            flakePkgs = flakePkgs.${pkgs.stdenv.system};
+            flakePkgs = flake.packages.${pkgs.stdenv.system};
           };
         })
       ];
-    };
+    }
   ) config.hosts;
 }

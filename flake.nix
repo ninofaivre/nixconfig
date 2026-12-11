@@ -1,5 +1,5 @@
 {
-  description = "Home Manager configuration of nino";
+  description = "nix configuration of nino";
 
   inputs = {
     nixpkgs-nixos-unstable.url = "nixpkgs/nixos-unstable";
@@ -9,9 +9,9 @@
       url = "github:nix-community/nix-wrapper-modules";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+    my-wrappers.url = ./wrappers;
     flake-parts.url = "github:hercules-ci/flake-parts";
-
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    import-tree.url = "github:vic/import-tree";
 
     sops = {
       url = "github:Mic92/sops-nix";
@@ -27,8 +27,7 @@
   outputs = {
     self,
     nixpkgs-nixos-unstable, nixpkgs-unstable,
-    wrappers, flake-parts,
-    home-manager,
+    wrappers, my-wrappers, flake-parts, import-tree,
     sops, nixgl,
     neovim, catppuccin-fuzzel, river-next-module,
     ...
@@ -43,7 +42,6 @@
     systems = nixpkgs-unstable.lib.systems.flakeExposed;
     imports = [
       wrappers.flakeModules.wrappers
-      home-manager.flakeModules.home-manager
     ];
 
     flake.wrappers = {
@@ -53,10 +51,7 @@
         inherit catppuccin-fuzzel catppuccin;
       };
       git = import ./wrapped/git.nix;
-      triad = import ./wrapped/triad.nix {
-        flakePkgs = system: { inherit (self.packages.${system}) fuzzel ghostty; };
-        river-next-module = import river-next-module;
-      };
+      triad = import ./wrapped/triad.nix inputs;
     };
 
     perSystem = { self', system, pkgs, lib, ... }:
@@ -149,20 +144,20 @@
       };
     };
 
-    flake.nixosConfigurations = (import ./nixosConfigurations) {
-      inherit sops wrappers;
-      nixpkgs = nixpkgs-nixos-unstable;
-      flake = self;
-      flakeRoot = ./.;
-    };
-
-    flake.homeConfigurations = withSystem systemsMap.x86_64-linux ({ self', pkgs, system, ... }:
-      import ./homeConfigurations { inherit pkgs lib home-manager; } {
-        inherit nixgl river-next-module;
-        flake' = self';
+    flake.nixosConfigurations = (lib.evalModules {
+      specialArgs = {
+        inherit inputs;
         flake = self;
-        unstablePkgs = import nixpkgs-unstable { inherit system; };
-      }
-    );
+        flakeRoot = ./.;
+      };
+      modules = [ (import-tree ./nixosConfigurations) ];
+    }).config.nixosConfigurations;
+    # flake.nixosConfigurations = (import ./nixosConfigurations) {
+    #   inherit sops wrappers;
+    #   nixpkgs = nixpkgs-nixos-unstable;
+    #   flake = self;
+    #   flakeRoot = ./.;
+    # };
+
   });
 }

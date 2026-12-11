@@ -1,7 +1,7 @@
 {
   profiles.common = { pkgs, flakePkgs, ... }: {
     environment.systemPackages = (with pkgs; [
-      age
+      age rom
     ]) ++ (with flakePkgs; [
       neovim
     ]);

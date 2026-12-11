@@ -1,5 +1,5 @@
 {
-  profiles.workstations = { flakePkgs, ... }: {
+  profiles.workstations = { pkgs, flakePkgs, ... }: {
     users.users.nino.packages = (with flakePkgs; [
       neovide
     ]) ++ (with pkgs; [

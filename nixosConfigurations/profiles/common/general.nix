@@ -1,5 +1,5 @@
 {
-  profiles.common = { hostName, ... }: {
+  profiles.common = { hostName, pkgs, ... }: {
     networking.hostName = "nixos-nino-${hostName}";
     networking.networkmanager.enable = true;
     nix.settings.experimental-features = [ "nix-command" "flakes" ];

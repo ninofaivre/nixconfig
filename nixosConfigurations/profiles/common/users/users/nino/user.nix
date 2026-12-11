@@ -1,5 +1,5 @@
 {
-  profiles.common = { lib, defaultSopsDir, ... }: {
+  profiles.common = { config, lib, defaultSopsDir, ... }: {
     sops.secrets."users/nino" = {
       sopsFile = lib.path.append defaultSopsDir "common/users/secrets.yaml";
       neededForUsers = true;

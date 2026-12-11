@@ -1,12 +1,13 @@
-{ flakeWrapperModules, ... }: {
+{ flake, ... }: {
   profiles.common = { ... }: {
-    imports = map (wrapper: wrapper.install) (with flakeWrapperModules; [
-      (git.wrap {
-        settings.safe.directory = "/etc/nixos";
-      })
+    imports = map (wrapper: wrapper.install) (with flake.wrappers; [
+      git
     ]);
     wrappers = {
-      git.enable = true;
+      git = {
+        enable = true;
+        settings.safe.directory = "/etc/nixos";
+      };
     };
   };
 }
