@@ -242,8 +242,10 @@
               bindings = {
                 binds = mkOption {
                   type = with types; let
-                    self = either leafType (attrsOf self);
-                  in self;
+                    self = (either leafType (attrsOf self)) // {
+                      description = "tree of ${leafType.description}";
+                    };
+                  in attrsOf self;
                   default = {};
                   description = ''
                     Keyboard Bindings
