@@ -235,12 +235,15 @@
           options = {
             bindings =
             let
-              type = with types; let
+              leafType = with types; let
                 el = either str (singleValueAttrsOf kdlPrimitives);
-              in attrsOf (coercedTo el toList (listOf el));
+              in coercedTo el toList (listOf el);
+              type = with types; attrsOf leafType;
               bindings = {
                 binds = mkOption {
-                  inherit type;
+                  type = with types; let
+                    self = either leafType (attrsOf self);
+                  in self;
                   default = {};
                   description = ''
                     Keyboard Bindings
@@ -248,7 +251,20 @@
                   '';
                   example = literalCode "nix" ''
                     settings.bindings.binds = {
-                      "Super+q" = [ "spawn ghostty" { reapeat = true; } ];
+                      "Super+s" = {
+                        "s" = "screenshot --clipboard-only";
+                        "Shift+s" = "screenshot";
+                        "w" = "screenshot-window --clipboard-only";
+                        "Shift+w" = "screenshot-window";
+                      };
+
+                      # above should evaluate to the same thing as this
+                      # "Super+s,s" = "screenshot --clipboard-only";
+                      # "Super+s,Shift+s" = "screenshot";
+                      # "Super+s,w" = "screenshot-window --clipboard-only";
+                      # "Super+s,Shift+w" = "screenshot-window";
+
+                      "Super+q" = [ "spawn ghostty" { randomOpt = true; } ];
                       "Super+h" = "focus-left";
                     };
                   '';
@@ -338,13 +354,17 @@
         config = {
           content =
           let
-            mkBindings = bindings: builtins.concatLists (
+            mkBindings = let
+              mkBindingLeaf = bindingsName: bind: action: {
+                ${bindingsName} = _: { props = [ bind ] ++ action; };
+              };
+            in bindings: (builtins.concatLists (
               lib.mapAttrsToList (bindingsName: bindingValue:
-                lib.mapAttrsToList (bind: action: {
-                  ${lib.removeSuffix "s" bindingsName} = _: { props = [ bind ] ++ action; };
-                }) bindingValue
-              ) bindings
-            );
+                lib.mapAttrsToList (mkBindingLeaf (lib.removeSuffix "s" bindingsName)) bindingValue
+              ) (builtins.removeAttrs bindings [ "binds" ])
+            )) ++ (lib.mapAttrsToListRecursive (keybindSeq:
+              mkBindingLeaf "bind" (builtins.concatStringsSep "," keybindSeq)
+            ) bindings.binds);
           in
           (wlib.generators.toKdl (builtins.concatLists [
             # bindings without layouts
