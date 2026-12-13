@@ -1,18 +1,46 @@
-{ river-next-module, ... }@flake:
+{ self, my-wrappers, triad, ... }:
 { lib, config, wlib, pkgs, ... }: let
-  flakePkgs = flake.flakePkgs pkgs.stdenv.system;
+  myWrapperModules = my-wrappers.wrapperModules;
+  flakePkgs = self.packages.${pkgs.stdenv.system};
 in {
-  imports = [ (import ../wrappers/triad.nix) ];
+  imports = [ myWrapperModules.triad ];
 
-  package = pkgs.callPackage river-next-module.packages.triad {};
-  river-package = pkgs.callPackage river-next-module.packages.river-next {};
+  package = triad.packages.${pkgs.stdenv.system}.triad;
+  riverPackage = pkgs.river;
+
+  portals.triad.conf = {
+    default = [
+      (wlib.evalPackage [{ inherit pkgs; } ({ pkgs, ... }: {
+        imports = [ myWrapperModules.xdg-desktop-portal-wlr ];
+        runtimePkgs = with flakePkgs; [ fuzzel ];
+        settings = {
+          chooser_type = "dmenu";
+          chooser_cmd = "fuzzel --dmenu";
+        };
+      })])
+    ];
+    "org.freedesktop.impl.portal.FileChooser" = (wlib.evalPackage [{ inherit pkgs; } ({ wlib, pkgs, ... }: {
+      imports = [ myWrapperModules.xdg-desktop-portal-termfilechooser ];
+      runtimePkgs = with pkgs; [ yazi kitty ];
+      # env.TERMCMD = "foot -T 'terminal filechooser'";
+      # settings = {
+      #   cmd = "yazi-wrapper.sh";
+      #   default_dir = "$HOME";
+      # };
+    })]);
+  };
 
   runtimePkgs = (with flakePkgs; [
     fuzzel
     ghostty
   ]) ++ (with pkgs; [
+    slurp grim # screenshot
     wl-clipboard-rs
+    foot
   ]);
+
+  env.TERMINAL = "ghostty";
+  env.LD_PRELOAD = "${pkgs.gtk-nocsd}/lib/libgtk-nocsd.so";
 
   settings = {
     allow-exit-session = true;
@@ -42,12 +70,30 @@ in {
       default-layout = "tile";
     };
 
+    screenshot = {
+      directory = "~/Pictures/Screenshots";
+      filename-prefix = config.binName;
+      capture-command = "grim";
+      region-selector-command = "slurp";
+      clipboard-command = "wl-copy --type image/png";
+      show-pointer = false;
+    };
+    terminal.command = "ghostty";
     bindings.binds = {
-      "Super+q" = "spawn ghostty";
+      "Super+q" = [ "spawn ghostty" ];
+      "Super+w" = "spawn foot";
       "Super+d" = "spawn fuzzel";
+
+      "Super+s" = {
+        "s" = "screenshot --clipboard-only";
+        "Shift+s" = "screenshot";
+        "w" = "screenshot-window --clipboard-only";
+        "Shift+w" = "screenshot-window";
+      };
+
       "Super+c" = "close-window";
-      "Super+m" = "spawn ${config.wrapperPaths.placeholder} msg exit-session";
-      "Super+x" = "spawn ${config.wrapperPaths.placeholder} msg triad-reload";
+      "Super+m" = "exit-session";
+      "Super+x" = "triad-reload";
     
 
       "Super+h" = "focus-left";

@@ -21,7 +21,15 @@
 
     neovim.url = ./wrapped/neovim;
     catppuccin-fuzzel = { url = "github:catppuccin/fuzzel"; flake = false; };
-    river-next-module = { url = "github:dmkhitaryan/river-next-nix-module"; flake = false; };
+    triad = {
+      inputs = {
+        # Remove dank-material-shell as I don't use it.
+        dank-material-shell.follows = "";
+        # TODO uncomment this when upstream flake inputs gets updated
+        # nixpkgs.follows = "nixpkgs-nixos-unstable";
+      };
+      url = "github:greenm01/triad";
+    };
   };
 
   outputs = {
@@ -29,7 +37,7 @@
     nixpkgs-nixos-unstable, nixpkgs-unstable,
     wrappers, my-wrappers, flake-parts, import-tree,
     sops, nixgl,
-    neovim, catppuccin-fuzzel, river-next-module,
+    neovim, catppuccin-fuzzel,
     ...
   }@inputs: flake-parts.lib.mkFlake { inherit inputs; } ({ config, withSystem, lib, ... }: let
     systemsMap = lib.genAttrs config.systems (s: s);

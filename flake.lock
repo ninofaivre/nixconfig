@@ -256,19 +256,19 @@
         "type": "github"
       }
     },
-    "river-next-module": {
-      "flake": false,
+    "nixpkgs_3": {
       "locked": {
-        "lastModified": 1796578361,
-        "narHash": "sha256-R3p6+QAFlORKmngdQI9Es/GEGRCMH7DPXD9oVmpKz4o=",
-        "owner": "dmkhitaryan",
-        "repo": "river-next-nix-module",
-        "rev": "ade36ec268445e03d8b8245cb97b078bafe15b29",
+        "lastModified": 1778443072,
+        "narHash": "sha256-zi7/fsqM/kFdNuED//4WOCUtezGtKKqRNORjMvfwjnA=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "da5ad661ba4e5ef59ba743f0d112cbc30e474f32",
         "type": "github"
       },
       "original": {
-        "owner": "dmkhitaryan",
-        "repo": "river-next-nix-module",
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
         "type": "github"
       }
     },
@@ -282,8 +282,8 @@
         "nixgl": "nixgl",
         "nixpkgs-nixos-unstable": "nixpkgs-nixos-unstable",
         "nixpkgs-unstable": "nixpkgs-unstable",
-        "river-next-module": "river-next-module",
         "sops": "sops",
+        "triad": "triad",
         "wrappers": "wrappers"
       }
     },
@@ -335,6 +335,25 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "triad": {
+      "inputs": {
+        "dank-material-shell": [],
+        "nixpkgs": "nixpkgs_3"
+      },
+      "locked": {
+        "lastModified": 1797170917,
+        "narHash": "sha256-pvb1Pl46Q7Jr+EW/s41rDHDaL5o7yOUKuUN0UNgKYA8=",
+        "owner": "greenm01",
+        "repo": "triad",
+        "rev": "0c2a16a33dd7050b6880bbef5b9630f35b47bed2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "greenm01",
+        "repo": "triad",
         "type": "github"
       }
     },
