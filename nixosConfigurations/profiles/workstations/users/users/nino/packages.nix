@@ -4,6 +4,8 @@
       neovide
     ]) ++ (with pkgs; [
       signal-desktop
+      obs-studio
+      vlc
       codex # TODO open code nix-wrapper-modules
       # TODO firefox nix-wrapper-modules
     ]);

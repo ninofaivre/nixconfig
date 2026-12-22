@@ -4,9 +4,8 @@
       enable = true;
       package = inputs.wrappers.lib.wrapPackage ({ wlib, ... }: {
         inherit pkgs;
-        package = pkgs.nh;
-        runtimePkgs = with pkgs; [ rom ];
-        envDefault.NH_FLAKE = "/etc/nixos#${hostName}";
+        imports = [ wlib.wrapperModules.nh ];
+        flake = "/etc/nixos#${hostName}";
       });
       clean = {
         enable = true;
