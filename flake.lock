@@ -344,11 +344,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1797602308,
-        "narHash": "sha256-F8Bs3y5UYbtNCBb91+DYBULWcwM1KiG94lts9m3Cq2A=",
+        "lastModified": 1797788800,
+        "narHash": "sha256-xgaUQ04imyc8CPaFk5Qt7c5Qtv+OU4ILQOE7DXdLfec=",
         "owner": "greenm01",
         "repo": "triad",
-        "rev": "53870a1f484e66bacace66cc41314b5bafc68842",
+        "rev": "f1a584a53495d20ba9baa792ceaff5756dc2fd10",
         "type": "github"
       },
       "original": {
