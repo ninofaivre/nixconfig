@@ -40,14 +40,13 @@ in {
   ]);
 
   env.TERMINAL = "ghostty";
-  env.LD_PRELOAD = "${pkgs.gtk-nocsd}/lib/libgtk-nocsd.so";
+  # env.LD_PRELOAD = "${pkgs.gtk-nocsd}/lib/libgtk-nocsd.so";
 
   settings = {
     allow-exit-session = true;
 
     input.keyboard.xkb = {
       layout = "fr";
-      variant = "";
       options = "terminate:ctrl_alt_bksp";
     };
 
@@ -66,9 +65,21 @@ in {
     };
 
     workspaces = {
-      default-count = 4;
+      default-count = 5;
       default-layout = "tile";
     };
+    workspace-rules = [
+      { "workspace" = [ 5 { name = "null"; } ]; }
+    ];
+    window-rules = [
+      {
+        match = {
+          app-id = "com.obsproject.Studio";
+          title = ".*Profile: test.*";
+        };
+        default-workspace = 5;
+      }
+    ];
 
     screenshot = {
       directory = "~/Pictures/Screenshots";
@@ -89,6 +100,21 @@ in {
         "Shift+s" = "screenshot";
         "w" = "screenshot-window --clipboard-only";
         "Shift+w" = "screenshot-window";
+        "r"  = "spawn ${lib.getExe (pkgs.writeShellApplication {
+          name = "recorder";
+          runtimeInputs = with pkgs; [ gpu-screen-recorder ];
+          text = let
+            outputDir = "~/Videos/screen-records";
+          in /*bash*/ ''
+            if ! pgrep -f "gpu-screen-recorder"; then
+              mkdir -p ${outputDir}
+              gpu-screen-recorder -w portal -k hevc_10bit -a default_output \
+                -o ${outputDir}/"$(date --iso-8601=seconds)".mp4
+              exit 0
+            fi
+            pkill -SIGINT -f "gpu-screen-recorder"
+          '';
+        })}";
       };
 
       "Super+c" = "close-window";
