@@ -1,6 +1,7 @@
 hosts: {
   hosts.workstations-laptop = { ... }: {
     imports = [
+      ./_hardware-configuration.nix
       hosts.config.profiles.workstations
     ];
     /*
