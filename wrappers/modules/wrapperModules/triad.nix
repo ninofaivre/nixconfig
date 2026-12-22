@@ -422,11 +422,11 @@
               export TRIAD_BIN="${config.wrapperPaths.placeholder}"
               echo "WARNING: In order for triad-reload to use your latest wrapped triad, you need to add it to home.packages because triad session rely on the PATH to get it." >&2
             fi
-            mkdir -p "$HOME/.config/gtk-"{3.0,4.0}
-            ${lib.getExe pkgs.fuse-overlayfs} -o "ro,lowerdir=${gtk}" "$HOME/.config/gtk-3.0/"
-            ${lib.getExe pkgs.fuse-overlayfs} -o "ro,lowerdir=${gtk}" "$HOME/.config/gtk-4.0/"
+            # mkdir -p "$HOME/.config/gtk-"{3.0,4.0}
+            # ${lib.getExe pkgs.fuse-overlayfs} -o "ro,lowerdir=${gtk}" "$HOME/.config/gtk-3.0/"
+            # ${lib.getExe pkgs.fuse-overlayfs} -o "ro,lowerdir=${gtk}" "$HOME/.config/gtk-4.0/"
             "$TRIAD_BIN" session
-            umount "$HOME/.config/gtk-"{3.0,4.0}
+            # umount "$HOME/.config/gtk-"{3.0,4.0}
           '';
           relPath = "share/${config.binName}/tools/river-${config.binName}-session";
           builder = ''cp "$1" "$2" && chmod +x "$2"'';
